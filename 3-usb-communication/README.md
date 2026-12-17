@@ -2,22 +2,23 @@
 
 Two-way communication between a computer (Python) and an Arduino over USB.
 
-## First test
+| File | What it is |
+|---|---|
+| [`usb_communication.ino`](usb_communication/usb_communication.ino) | Arduino program |
+| [`usb_communication.py`](usb_communication.py) | Python program for the computer |
+| [`first_test.py`](first_test.py) | First simple test, which only sends a message every second |
 
-[`serial_hello.py`](serial_hello.py) sends a message to the Arduino every second and prints any reply.
+## Running it
+
+1. Upload `usb_communication.ino` to the Arduino and close the Serial Monitor.
+2. On the computer:
 
 ```bash
 pip install pyserial
-python serial_hello.py
+python usb_communication.py
 ```
 
-Change `COM3` in the script to the port of your Arduino.
-
-## Final version
-
-The final version has an Arduino sketch (`ArduinoUSB3_New`) and a Python program (`PythonUSB3_New`). Their code is not in this repository yet. This is how they work.
-
-### Commands
+## Commands
 
 | Command | Reply | Counted as |
 |---|---|---|
@@ -26,14 +27,16 @@ The final version has an Arduino sketch (`ArduinoUSB3_New`) and a Python program
 | `EXIT` | closes the Python program | |
 | anything else | `UNKNOWN COMMAND` | sent |
 
-### Arduino
+## How it works
+
+**Arduino**
 
 - Prints `Arduino is ready!` when it starts.
 - Reads one line at a time, up to 50 characters, so the buffer cannot overflow.
 - Uses the watchdog timer to restart by itself if it is stuck for 8 seconds.
 
-### Python
+**Python**
 
 - Finds the USB port of the Arduino automatically.
 - Counts the commands sent and the successful `OK` replies.
-- If the Arduino is unplugged, it waits for it to reconnect and continues from where it stopped.
+- If the Arduino is unplugged, it waits for it to reconnect and sends the last command again.
